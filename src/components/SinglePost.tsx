@@ -23,7 +23,13 @@ export const SinglePost = ({ post }: { post: Post }) => {
 
   const { media, thumbnail, content, title, createdAt } = post;
 
-  const postContent = useMemo(() => content.replaceAll('/resources/post_content/', `${mediaUrl}/post_content/`), [content]);
+  const postContent = useMemo(
+    () =>
+      content
+        .replaceAll('/resources/post_content/', `${mediaUrl}/post_content/`)
+        .replaceAll('/resources/post_file/', `${mediaUrl}/post_file/`),
+    [content]
+  );
 
   const thumbnailUrl = mediaUrl + '/post/thumbnail/' + thumbnail;
 
